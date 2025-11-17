@@ -33,6 +33,9 @@ const Header = () => {
           <li>
             <Link to="/item">Items({store.length})</Link>
           </li>
+          <li>
+            <Link to="/formik">Formik</Link>
+          </li>
         </ul>
       </div>
     </div>

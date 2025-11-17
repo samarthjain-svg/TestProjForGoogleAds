@@ -34,6 +34,7 @@ import UserContext from "./common/UserContext";
 import { Provider } from "react-redux";
 import appstore from "./common/redux";
 import Items from "./components/Items";
+import Formik from "./components/Formik";
 // const jsxheading = (
 //   <>
 //     <h1 id="headings" className="Data">
@@ -109,6 +110,10 @@ const approuter = createBrowserRouter([
       {
         path: "/googleads",
         element: <GoogleAds />,
+      },
+      {
+        path: "/formik",
+        element: <Formik />,
       },
     ],
     errorElement: <Error />,
