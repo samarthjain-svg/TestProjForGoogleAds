@@ -1,7 +1,10 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { CLOUD_URL } from "./../common/constants";
 import restrautList from "./../common/mockData";
 import { Link } from "react-router-dom";
+import UserContext from "../common/UserContext";
+import { useDispatch } from "react-redux";
+import { addItem } from "../common/ReduxSlice";
 const RestaurantCard = ({
   name,
   cuisine,
@@ -14,12 +17,20 @@ const RestaurantCard = ({
   // console.log(resdata);
   // const [restrautList,setrestrautList] = useState([]);
   //console.log(useState());
+  const dispatch = useDispatch();
+  const handleClick = (name, cuisine) => {
+    const data = { name, cuisine };
+    dispatch(addItem(data));
+  };
+  const loggedIn = useContext(UserContext);
   return (
     <div className="card">
       {/* <label>Promoted</label> */}
       {/* <img src= { CLOUD_URL +
             cloudinaryImageId} /> */}
+      {loggedIn.loggedIn}
       <h2>{name}</h2>
+      <button onClick={() => handleClick(name, cuisine)}>Add</button>
       <h3>{cuisine.join(", ")}</h3>
       <h4>{lastMileTravelString} minutes</h4>
     </div>
@@ -51,7 +62,7 @@ const RestaurantContainer = () => {
     setrestrautLists(restrautLists);
     setFiltered(restrautLists);
   }
-
+  const { setUserName, loggedIn } = useContext(UserContext);
   return (
     <div className="res-card" style={{ color: "lightblue" }}>
       <div className="search">
@@ -72,6 +83,11 @@ const RestaurantContainer = () => {
         >
           search
         </button>
+        <input
+          className="border"
+          value={loggedIn}
+          onChange={(e) => setUserName(e.target.value)}
+        />
       </div>
       {filteredList.map((res) => {
         return (

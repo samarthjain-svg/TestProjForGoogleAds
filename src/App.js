@@ -20,7 +20,7 @@
  * Footer
  */
 
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import Body from "./components/Body";
@@ -30,6 +30,10 @@ import Cart from "./components/Cart";
 import Error from "./components/Error";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import GoogleAds from "./components/GoogleAds";
+import UserContext from "./common/UserContext";
+import { Provider } from "react-redux";
+import appstore from "./common/redux";
+import Items from "./components/Items";
 // const jsxheading = (
 //   <>
 //     <h1 id="headings" className="Data">
@@ -49,11 +53,26 @@ import GoogleAds from "./components/GoogleAds";
 // );
 
 const AppLayout = () => {
+  const [userName, setUserName] = useState();
+
+  useEffect(() => {
+    const data = {
+      name: "new Datavssdfdsssa",
+    };
+    setUserName(data.name);
+  }, []);
+
   return (
-    <div className="app">
-      <Header />
-      <Outlet />
-    </div>
+    <Provider store={appstore}>
+      <UserContext.Provider value={{ loggedIn: userName, setUserName }}>
+        <div className="app">
+          <UserContext.Provider value={{ loggedIn: "New Data " }}>
+            <Header />
+          </UserContext.Provider>
+          <Outlet />
+        </div>
+      </UserContext.Provider>
+    </Provider>
   );
 };
 
@@ -82,6 +101,10 @@ const approuter = createBrowserRouter([
       {
         path: "/cart/:id",
         element: <Cart />,
+      },
+      {
+        path: "/item",
+        element: <Items />,
       },
       {
         path: "/googleads",

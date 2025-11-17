@@ -19,3 +19,11 @@ Error HAndling
 Diagnostics
 Compressing
 Minification
+
+In Redux
+We install rtk and React-redux
+we Create our store
+Connect to store
+Create slice
+Dispatch
+select

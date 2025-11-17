@@ -17,9 +17,11 @@
   },
   "homepage": "https://github.com/Samarth-123-wq/React-Start#readme",
   "dependencies": {
+    "@reduxjs/toolkit": "^2.10.1",
     "parcel": "^2.16.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-redux": "^9.2.0",
     "react-router-dom": "^6.30.1"
   },
   "browserslist": [
